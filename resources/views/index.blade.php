@@ -1,7 +1,4 @@
 <x-layout>
-<h2>Welcom To My Website</h2>
-<ul>
-    <li>Jobs Today</li>
-    <li>Jobs Trending</li>
-</ul>
+    <h1>Welcome To My Website</h1>
+    <h2>This Is A First Project</h2>
 </x-layout>

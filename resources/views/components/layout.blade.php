@@ -9,65 +9,45 @@
 
     </head>
 <body>
-  <nav aria-label="Breadcrumb">
-    <ol class="flex items-center justify-center gap-1 text-sm text-gray-700">
-      <li>
-        <a href="/" class="block transition-colors hover:text-gray-900"> Home </a>
-      </li>
 
-      <li class="rtl:rotate-180">
-        <svg
-          aria-hidden="true"
-          xmlns="http://www.w3.org/2000/svg"
-          class="size-4"
-          viewBox="0 0 20 20"
-          fill="currentColor"
-        >
-          <path
-            fill-rule="evenodd"
-            d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
-            clip-rule="evenodd"
-          />
-        </svg>
-      </li>
+    <!-- Navbar -->
+    <nav class="bg-slate-800 text-white shadow-md">
+        <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
 
-      <li>
-        <a href="/about" class="block transition-colors hover:text-gray-900"> About </a>
-      </li>
+            <!-- Logo -->
+            <a href="/" class="text-2xl font-bold text-indigo-400">
+                ≋
+            </a>
 
-      <li class="rtl:rotate-180">
-        <svg
-          aria-hidden="true"
-          xmlns="http://www.w3.org/2000/svg"
-          class="size-4"
-          viewBox="0 0 20 20"
-          fill="currentColor"
-        >
-          <path
-            fill-rule="evenodd"
-            d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
-            clip-rule="evenodd"
-          />
-        </svg>
-      </li>
+            <!-- Navigation Links -->
+            <div class="flex items-center gap-2">
+              <x-nav-link href="/" :active="request()->is('/')">Dashborad</x-nav-link>
+              <x-nav-link href="about" :active="request()->is('about')">About</x-nav-link>
+              <x-nav-link href="contact" :active="request()->is('contact')">Contact</x-nav-link>
+            </div>
 
-      <li>
-        <a href="/contact" class="block transition-colors hover:text-gray-900"> Contact Us </a>
-      </li>
-    </ol>
-  </nav>
-  @if (@isset($title))
-  
-  <header>
-    <div>
-      <h1 class="text-3xl font-bold tracking-tight text-gray-900"> {{ $title }}</h1>
-    </div>
-  </header>
-  @endif
-  <main>
-    <div>
-      {{ $slot }}
-    </div>
-  </main>
+            <!-- Right Side -->
+            <div class="flex items-center gap-5">
+                <button type="button" aria-label="Notifications"
+                        class="text-xl text-gray-300 hover:text-white">
+                    ♧
+                </button>
+
+                <div class="flex h-9 w-9 items-center justify-center rounded-full bg-indigo-500 font-bold">
+                    M
+                </div>
+            </div>
+
+        </div>
+    </nav>
+    @if (isset($title))
+    <header>
+      <h1 class="text-3xl font-bold tracking-tight text-gray-900">{{ $title }}</h1>
+    </header>
+    @endif
+    <!-- Page Content -->
+    <main class="mx-auto max-w-6xl border-t border-gray-200 px-6 py-8">
+        {{ $slot }}
+    </main>
 </body>
 </html>

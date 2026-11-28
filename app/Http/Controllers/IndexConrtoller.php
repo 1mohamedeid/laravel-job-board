@@ -7,12 +7,12 @@ use Illuminate\Http\Request;
 class IndexConrtoller extends Controller
 {
     function index(){
-         return view('index');
+        return view('index');
     }
     function about(){
-        return view('about', ['pageTitle' => 'Abot Page']);
+        return view('about', ['pageTilte' => 'About Page']);
     }
     function contact(){
-        return view('contact', ['pageTitle' => 'Contact Page']);
+        return view('contact', ['pageTilte' => 'Contact Page']);
     }
 }
