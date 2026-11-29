@@ -16,6 +16,6 @@ class IndexConrtoller extends Controller
         return view('contact', ['pageTilte' => 'Contact Page']);
     }
     function me(){
-        return view('me', ['pageTitle' => 'Protofile']);
+        return view('me', ['pageTitle' => 'Me']);
     }
 }
