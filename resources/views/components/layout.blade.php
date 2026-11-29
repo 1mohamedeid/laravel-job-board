@@ -24,6 +24,7 @@
               <x-nav-link href="/" :active="request()->is('/')">Dashborad</x-nav-link>
               <x-nav-link href="about" :active="request()->is('about')">About</x-nav-link>
               <x-nav-link href="contact" :active="request()->is('contact')">Contact</x-nav-link>
+              <x-nav-link href="me" :active="request()->is('me')">Me</x-nav-link>
             </div>
 
             <!-- Right Side -->
