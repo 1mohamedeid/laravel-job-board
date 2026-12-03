@@ -6,6 +6,8 @@ use Illuminate\Database\Eloquent\Model;
 
 class Post extends Model
 {
-    protected $fillable = ['tilte', 'body', 'published', 'author'];
+    protected $table = 'post';
+    protected $fillable = ['title', 'body', 'published', 'author'];
+
     protected $guarded = ['id'];
 }
