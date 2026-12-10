@@ -1,7 +1,9 @@
 <?php
 
+use App\Http\Controllers\CommentContreoller;
 use App\Http\Controllers\IndexConrtoller;
 use App\Http\Controllers\JobControler;
+use App\Http\Controllers\LoginController;
 use App\Http\Controllers\PostController;
 use Illuminate\Support\Facades\Route;
 
@@ -14,3 +16,6 @@ Route::get('/job', [JobControler::class, 'index']);
 Route::get('/blog', [PostController::class, 'index']);
 Route::get('/blog/create', [PostController::class, 'create']);
 Route::get('/blog/{id}', [PostController::class, 'show']);
+
+Route::get('/comment', [CommentContreoller::class, 'index']);
+Route::get('/comment/create', [CommentContreoller::class, 'create']);

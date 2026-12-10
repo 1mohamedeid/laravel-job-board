@@ -10,4 +10,7 @@ class Post extends Model
     protected $fillable = ['title', 'body', 'published', 'author'];
 
     protected $guarded = ['id'];
+    public function comments(){
+        return $this->hasMany(Comment::class);
+    }
 }
