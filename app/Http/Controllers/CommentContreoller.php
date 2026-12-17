@@ -17,11 +17,12 @@ class CommentContreoller extends Controller
     }
 
     function create(){
-       Comment::create([
-            'author' => 'Mohamed',
-            'content' => 'My First Comment',
-            'post_id' => 5
-        ]);
+    //    Comment::create([
+    //         'author' => 'Mohamed',
+    //         'content' => 'My First Comment',
+    //         'post_id' => 6
+    //     ]);
+    Comment::factory(5)->create();
         return redirect('/comment');
     }
 }

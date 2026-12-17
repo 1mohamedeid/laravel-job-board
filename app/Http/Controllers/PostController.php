@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Redirect;
 class PostController extends Controller
 {
     function index(){
-        $data = Post::all();
+        $data = Post::paginate(10);
         return view('post.index', ['posts' => $data, 'pageTitle' => 'Blog']);
     }
     function show($id){
@@ -19,12 +19,16 @@ class PostController extends Controller
     }
 
     function create(){
-       $post =  Post::create([
-            'title' => 'My Find Unique Post',
-            'body' => 'This Is Test Find',
-            'author' => 'Mohamed',
-            'published' => true
-        ]);
+    //    $post =  Post::create([
+    //         'title' => 'My Find Unique Post',
+    //         'body' => 'This Is Test Find',
+    //         'author' => 'Mohamed',
+    //         'published' => true
+    //     ]);
+    Post::factory(1000)->create();
         return redirect('/blog');
+    }
+    function delet(){
+        Post::destroy([2,3,4]);
     }
 }
